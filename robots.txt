@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://m62wtk9kjm-sketch.github.io/aroma-prestige/sitemap.xml
