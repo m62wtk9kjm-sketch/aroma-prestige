@@ -59,14 +59,14 @@ const RAW_CATALOG = [
 ];
 
 const INSTAGRAM_IMAGES = new Map([
-  ['Valentino|Born in Roma Eau de Parfum','assets/valentino-born-in-roma.jpg'],
-  ['Jean Paul Gaultier|Le Beau','assets/jpg-le-beau.jpg'],
-  ['Dior|Sauvage Eau de Toilette','assets/dior-sauvage.jpg'],
-  ['Jean Paul Gaultier|Scandal','assets/jpg-scandal.jpg'],
-  ['Azzaro|The Most Wanted Eau de Parfum Intense','assets/azzaro-most-wanted.jpg'],
-  ['ROMASS|Eau de Parfum','assets/romass.jpg'],
-  ['Rabanne|Invictus Victory Elixir','assets/invictus-victory-elixir.jpg'],
-  ['Bond No. 9|New York Nights','assets/bond-no-9-new-york-nights.jpg']
+  ['Valentino|Born in Roma Eau de Parfum','valentino-born-in-roma.jpg'],
+  ['Jean Paul Gaultier|Le Beau','jpg-le-beau.jpg'],
+  ['Dior|Sauvage Eau de Toilette','dior-sauvage.jpg'],
+  ['Jean Paul Gaultier|Scandal','jpg-scandal.jpg'],
+  ['Azzaro|The Most Wanted Eau de Parfum Intense','azzaro-most-wanted.jpg'],
+  ['ROMASS|Eau de Parfum','romass.jpg'],
+  ['Rabanne|Invictus Victory Elixir','invictus-victory-elixir.jpg'],
+  ['Bond No. 9|New York Nights','bond-no-9-new-york-nights.jpg']
 ]);
 const INSTAGRAM_FEATURED = new Set(INSTAGRAM_IMAGES.keys());
 const BESTSELLERS = new Set(['Lattafa|Khamrah','Lattafa|Khamrah Qahwa','Lattafa|Yara','Lattafa|Asad','Lattafa|Bade’e Al Oud Honor & Glory','Armaf|Club de Nuit Intense Man','Armaf|Club de Nuit Untold','Afnan|9PM','Rasasi|Hawas for Him','Swiss Arabian|Shaghaf Oud','Al Haramain|Amber Oud Gold Edition']);
@@ -126,7 +126,7 @@ function productArt(product) {
   const [halo, liquid, liquidDark, metal, metalDark] = product.colors;
   const productVisual = product.image
     ? `<img class="product-photo" src="${product.image}" alt="${product.brand} ${product.name}, foto de Instagram de AROMA_PRESTIGE" loading="lazy">`
-    : `<div class="product-art" aria-hidden="true"><div class="product-cap"></div><div class="product-neck"></div><div class="product-bottle"><div class="product-liquid"></div><div class="product-label">${product.name.split(' ').slice(0,2).join(' ')}<small>AROMA_PRESTIGE</small></div></div></div><img class="product-watermark" src="assets/aroma-logo.jpg" alt="">`;
+    : `<div class="product-art" aria-hidden="true"><div class="product-cap"></div><div class="product-neck"></div><div class="product-bottle"><div class="product-liquid"></div><div class="product-label">${product.name.split(' ').slice(0,2).join(' ')}<small>AROMA_PRESTIGE</small></div></div></div><img class="product-watermark" src="aroma-logo.jpg" alt="">`;
   return `<div class="product-visual${product.image?' instagram-image':''}" style="--halo:${halo};--liquid:${liquid};--liquid-dark:${liquidDark};--metal:${metal};--metal-dark:${metalDark};--fill:${product.fill}">
     ${product.badge ? `<span class="visual-badge">${product.badge}</span>` : ''}
     ${productVisual}
@@ -307,3 +307,4 @@ document.getElementById('year').textContent = new Date().getFullYear();
 document.getElementById('catalogCount').textContent = `${PRODUCTS.length} FRAGANCIAS · PRECIOS POR CONSULTAR`;
 renderProducts();
 renderCart();
+
