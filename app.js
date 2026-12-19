@@ -58,21 +58,33 @@ const RAW_CATALOG = [
   ['Ahmed Al Maghribi','Unisex','Red Oud|Oud & Roses|Marj|Bin Shaikh']
 ];
 
-const INSTAGRAM_FEATURED = new Set(['Valentino|Born in Roma Eau de Toilette','Valentino|Uomo Born in Roma Intense','Jean Paul Gaultier|Le Beau','Dior|Sauvage Eau de Toilette','Giorgio Armani|Acqua di Giò Eau de Parfum','Dolce & Gabbana|Devotion Eau de Parfum']);
+const INSTAGRAM_IMAGES = new Map([
+  ['Valentino|Born in Roma Eau de Parfum','assets/valentino-born-in-roma.jpg'],
+  ['Jean Paul Gaultier|Le Beau','assets/jpg-le-beau.jpg'],
+  ['Dior|Sauvage Eau de Toilette','assets/dior-sauvage.jpg'],
+  ['Jean Paul Gaultier|Scandal','assets/jpg-scandal.jpg'],
+  ['Azzaro|The Most Wanted Eau de Parfum Intense','assets/azzaro-most-wanted.jpg'],
+  ['ROMASS|Eau de Parfum','assets/romass.jpg'],
+  ['Rabanne|Invictus Victory Elixir','assets/invictus-victory-elixir.jpg'],
+  ['Bond No. 9|New York Nights','assets/bond-no-9-new-york-nights.jpg']
+]);
+const INSTAGRAM_FEATURED = new Set(INSTAGRAM_IMAGES.keys());
 const BESTSELLERS = new Set(['Lattafa|Khamrah','Lattafa|Khamrah Qahwa','Lattafa|Yara','Lattafa|Asad','Lattafa|Bade’e Al Oud Honor & Glory','Armaf|Club de Nuit Intense Man','Armaf|Club de Nuit Untold','Afnan|9PM','Rasasi|Hawas for Him','Swiss Arabian|Shaghaf Oud','Al Haramain|Amber Oud Gold Edition']);
 RAW_CATALOG.unshift(
-  ['Valentino','Para él','Born in Roma Eau de Toilette|Uomo Born in Roma Intense'],
-  ['Jean Paul Gaultier','Para él','Le Beau'],
+  ['Valentino','Para él','Born in Roma Eau de Parfum'],
+  ['Jean Paul Gaultier','Para él','Le Beau|Scandal'],
   ['Dior','Para él','Sauvage Eau de Toilette'],
-  ['Giorgio Armani','Para él','Acqua di Giò Eau de Parfum'],
-  ['Dolce & Gabbana','Para ella','Devotion Eau de Parfum']
+  ['Azzaro','Para él','The Most Wanted Eau de Parfum Intense'],
+  ['ROMASS','Unisex','Eau de Parfum'],
+  ['Rabanne','Para él','Invictus Victory Elixir'],
+  ['Bond No. 9','Unisex','New York Nights']
 );
-const COLORWAYS = [['#e8d8c8','#b36e53','#dbb37e','#d5b26f','#826044'],['#d9d9d0','#52625c','#be8f48','#cfad61','#78613c'],['#ded1bb','#795c43','#c78a3e','#d0a35a','#6f5139'],['#d5d8d3','#617d81','#b6a86b','#ccb974','#736c4c']];
+const COLORWAYS = [['#201b16','#c5a45e','#80622d','#dfc77f','#80662f'],['#18191b','#b99a5a','#735b32','#d4bd78','#7b6233'],['#241c18','#b88a4d','#72512b','#d9ba70','#815d2f'],['#201e19','#d1b35f','#80602b','#e2cf87','#80602e']];
 const slugify = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const GENERATED_PRODUCTS = RAW_CATALOG.flatMap(([brand,category,names],groupIndex) => names.split('|').map((name,index) => {
   const colors = COLORWAYS[(groupIndex + index) % COLORWAYS.length];
   const key = `${brand}|${name}`;
-  return {id:`${slugify(brand)}-${slugify(name)}-${category.toLowerCase().replaceAll(' ','-')}`,name,brand,category,family:INSTAGRAM_FEATURED.has(key)?'En Instagram':'Perfume árabe',notes:'Consulta disponibilidad por Instagram',price:null,badge:INSTAGRAM_FEATURED.has(key)?'EN INSTAGRAM':BESTSELLERS.has(key)?'MÁS VENDIDO':'',colors,fill:`${62 + (index % 4) * 5}%`};
+  return {id:`${slugify(brand)}-${slugify(name)}-${category.toLowerCase().replaceAll(' ','-')}`,name,brand,category,family:INSTAGRAM_FEATURED.has(key)?'En Instagram':'Perfume árabe',notes:'Consulta disponibilidad por Instagram',price:null,badge:INSTAGRAM_FEATURED.has(key)?'EN INSTAGRAM':BESTSELLERS.has(key)?'MÁS VENDIDO':'',image:INSTAGRAM_IMAGES.get(key)||null,colors,fill:`${62 + (index % 4) * 5}%`};
 }));
 const PRODUCTS = [...new Map(GENERATED_PRODUCTS.map(product => [`${product.brand}|${product.name}`, product])).values()];
 
@@ -112,9 +124,12 @@ function money(value) {
 
 function productArt(product) {
   const [halo, liquid, liquidDark, metal, metalDark] = product.colors;
-  return `<div class="product-visual" style="--halo:${halo};--liquid:${liquid};--liquid-dark:${liquidDark};--metal:${metal};--metal-dark:${metalDark};--fill:${product.fill}">
+  const productVisual = product.image
+    ? `<img class="product-photo" src="${product.image}" alt="${product.brand} ${product.name}, foto de Instagram de AROMA_PRESTIGE" loading="lazy">`
+    : `<div class="product-art" aria-hidden="true"><div class="product-cap"></div><div class="product-neck"></div><div class="product-bottle"><div class="product-liquid"></div><div class="product-label">${product.name.split(' ').slice(0,2).join(' ')}<small>AROMA_PRESTIGE</small></div></div></div><img class="product-watermark" src="assets/aroma-logo.jpg" alt="">`;
+  return `<div class="product-visual${product.image?' instagram-image':''}" style="--halo:${halo};--liquid:${liquid};--liquid-dark:${liquidDark};--metal:${metal};--metal-dark:${metalDark};--fill:${product.fill}">
     ${product.badge ? `<span class="visual-badge">${product.badge}</span>` : ''}
-    <div class="product-art" aria-hidden="true"><div class="product-cap"></div><div class="product-neck"></div><div class="product-bottle"><div class="product-liquid"></div><div class="product-label">${product.name.split(' ').slice(0,2).join(' ')}<small>AROMA_PRESTIGE</small></div></div></div>
+    ${productVisual}
     <button class="quick-add" data-add="${product.id}" aria-label="Agregar ${product.name} al carrito">＋ Agregar al carrito</button>
   </div>`;
 }
