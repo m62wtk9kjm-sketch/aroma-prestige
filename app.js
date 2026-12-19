@@ -90,6 +90,8 @@ const PRODUCTS = [...new Map(GENERATED_PRODUCTS.map(product => [`${product.brand
 
 const STORAGE_CART = 'aroma_prestige_cart_v1';
 const STORAGE_ORDERS = 'aroma_prestige_orders_v1';
+// Add the shop's WhatsApp number here in international format, digits only.
+const SHOP_WHATSAPP = '18298382310';
 const formatter = new Intl.NumberFormat('es-DO', {maximumFractionDigits:0});
 let activeCategory = 'Todos';
 let shownProductCount = 24;
@@ -175,6 +177,27 @@ function addToCart(id) {
   showToast(`${product.name} se agregó a tu carrito.`);
 }
 
+function openAvailabilityInquiry(id) {
+  const product = PRODUCTS.find(item => item.id === id);
+  if (!product) return;
+  const dialog = document.getElementById('availabilityDialog');
+  document.getElementById('availabilityProduct').textContent = `${product.brand} · ${product.name}`;
+  dialog.dataset.product = product.name;
+  dialog.showModal();
+}
+
+function sendAvailabilityInquiry(status) {
+  const dialog = document.getElementById('availabilityDialog');
+  if (!SHOP_WHATSAPP) {
+    showToast('Estamos configurando el WhatsApp de la tienda. Escríbenos por Instagram.');
+    window.open('https://ig.me/m/____shop.aromaprestige', '_blank', 'noopener');
+    return;
+  }
+  const message = `Hola, quisiera consultar si el perfume ${dialog.dataset.product} está ${status}.`;
+  window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  dialog.close();
+}
+
 function cartQuantity() {
   return Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
 }
@@ -258,6 +281,17 @@ document.getElementById('showMore').addEventListener('click', () => { shownProdu
 document.getElementById('productGrid').addEventListener('click', event => {
   const button = event.target.closest('[data-add]');
   if (button) addToCart(button.dataset.add);
+  else {
+    const visual = event.target.closest('.product-visual');
+    const card = visual?.closest('.product-card');
+    const product = card && PRODUCTS.find(item => item.name === card.querySelector('h3')?.textContent && item.brand === card.querySelector('.product-meta span')?.textContent);
+    if (product) openAvailabilityInquiry(product.id);
+  }
+});
+document.getElementById('availabilityDialog').addEventListener('click', event => {
+  const button = event.target.closest('[data-availability]');
+  if (button) sendAvailabilityInquiry(button.dataset.availability);
+  if (event.target === event.currentTarget) event.currentTarget.close();
 });
 document.getElementById('cartItems').addEventListener('click', event => {
   const quantityButton = event.target.closest('[data-qty]');

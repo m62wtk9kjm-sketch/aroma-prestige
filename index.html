@@ -20,16 +20,13 @@
     <button class="cart-trigger" id="openCart" aria-label="Abrir carrito"><span class="bag-icon">♧</span><span class="cart-label">Mi carrito</span><span class="cart-count" id="cartCount">0</span></button>
   </header>
 
-
   <main>
     <section class="hero" id="inicio">
       <div class="hero-copy"><div class="eyebrow"><span></span> TU PRÓXIMO AROMA FAVORITO</div><h1>Deja que tu<br><em>esencia</em> hable.</h1><p>Fragancias que cuentan tu historia antes de que digas una palabra. Encuentra la que va contigo.</p><a class="button button-dark" href="#catalogo">Descubrir fragancias <span>↗</span></a><div class="hero-note"><span class="note-stars">★★★★★</span><span>Selección especial para cada momento</span></div></div>
       <div class="hero-art"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-sun"></div><div class="hero-bottle"><div class="hero-cap"></div><div class="hero-neck"></div><div class="hero-glass"><div class="hero-liquid"></div><div class="hero-label"><img src="aroma-logo.jpg" alt=""><small>NO. 07</small></div></div></div><div class="hero-stamp">EAU<br>DE<br>PARFUM<span>✦</span></div><div class="hero-caption">Una presencia<br>que permanece.</div></div>
     </section>
 
-
     <section class="benefits" aria-label="Beneficios"><div><span>✳</span><p><b>Fragancias seleccionadas</b><small>Calidad y carácter en cada aroma</small></p></div><div><span>◈</span><p><b>Compra sencilla</b><small>Tu pedido en pocos pasos</small></p></div><div><span>♡</span><p><b>Atención cercana</b><small>Estamos aquí para ayudarte</small></p></div></section>
-
 
     <section class="catalog-section" id="catalogo">
       <div class="section-heading"><div><div class="eyebrow" id="catalogCount">CATÁLOGO AROMA_PRESTIGE</div><h2>Encuentra tu próxima <em>fragancia favorita.</em></h2></div><p>Descubre perfumes árabes populares y referencias que aparecen en nuestro Instagram. Precio y existencia se confirman por mensaje.</p></div>
@@ -39,24 +36,19 @@
       <p class="empty-state hidden" id="emptyState">No encontramos fragancias con esa búsqueda. Prueba con otro nombre.</p>
     </section>
 
-
     <section class="story" id="experiencia"><div class="story-art"><div class="story-ring"></div><div class="story-vial vial-a"></div><div class="story-vial vial-b"></div><span class="story-sparkle">✦</span><span class="story-word">AROMA<br>PRESTIGE</span></div><div class="story-copy"><div class="eyebrow">MÁS QUE UN PERFUME</div><h2>El detalle que<br>lo cambia <em>todo.</em></h2><p>Hay aromas que te transportan, que despiertan recuerdos y que se quedan en la memoria. En AROMA_PRESTIGE creemos que encontrar tu fragancia es encontrar una forma más de expresarte.</p><a href="#catalogo" class="text-link">Encuentra la tuya <span>→</span></a></div></section>
-
 
     <section class="newsletter" id="contacto"><div><div class="eyebrow">HABLEMOS DE AROMAS</div><h2>¿Buscas una fragancia especial?</h2><p>Visita nuestro Instagram y escríbenos para ayudarte a encontrar una opción ideal para ti o para regalar.</p></div><a class="button button-light" href="https://www.instagram.com/____shop.aromaprestige?utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a></section>
   </main>
   <footer class="site-footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark"><img src="aroma-logo.jpg" alt=""></span><span>AROMA<span class="brand-light">_PRESTIGE</span><small>FRAGANCIAS CON PRESENCIA</small></span></a><p>Tu esencia, tu historia.</p><small>© <span id="year"></span> AROMA_PRESTIGE</small></footer>
 
-
   <div class="overlay" id="overlay"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compra" aria-hidden="true"><div class="drawer-head"><div><div class="eyebrow">TU SELECCIÓN</div><h2>Mi carrito <span id="drawerCount">(0)</span></h2></div><button class="icon-button" id="closeCart" aria-label="Cerrar carrito">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-empty" id="cartEmpty"><div class="empty-bag">♧</div><h3>Tu carrito está esperando</h3><p>Agrega una fragancia que te encante.</p><button class="text-link" id="continueShopping">Seguir explorando →</button></div><div class="cart-footer hidden" id="cartFooter"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">RD$ 0</strong></div><small>El costo de envío se coordina al confirmar tu pedido.</small><button class="button button-dark checkout-button" id="checkoutButton">Continuar con mi pedido <span>→</span></button></div></aside>
 
-
+  <dialog class="checkout-dialog availability-dialog" id="availabilityDialog"><div class="availability-content"><button class="dialog-close" value="cancel" aria-label="Cerrar" onclick="document.getElementById('availabilityDialog').close()">×</button><div class="eyebrow">CONSULTA DE DISPONIBILIDAD</div><h2 id="availabilityProduct"></h2><p class="dialog-intro">¿Qué deseas consultar? Se abrirá WhatsApp con un mensaje listo para enviar a la tienda.</p><button class="button button-dark availability-action" data-availability="disponible">Preguntar si está disponible <span>↗</span></button><button class="button availability-action" data-availability="agotado o terminado">Preguntar si está agotado <span>↗</span></button></div></dialog>
   <dialog class="checkout-dialog" id="checkoutDialog"><form method="dialog" id="orderForm"><button class="dialog-close" value="cancel" aria-label="Cerrar">×</button><div class="eyebrow">CASI TUYO</div><h2>Completa tu pedido</h2><p class="dialog-intro">Déjanos tus datos y guardaremos el resumen de tu pedido en este dispositivo.</p><label>Tu nombre<input name="name" required maxlength="80" placeholder="¿Cómo te llamas?"></label><label>Teléfono o WhatsApp<input name="phone" required maxlength="25" placeholder="809 000 0000"></label><label>¿Dónde lo entregamos?<textarea name="address" required maxlength="220" rows="2" placeholder="Sector, municipio y dirección"></textarea></label><div class="order-summary" id="orderSummary"></div><button class="button button-dark dialog-submit" value="submit">Confirmar pedido <span>→</span></button><small class="demo-note">Este sitio es una demostración: el pedido queda guardado localmente, todavía no se envía a una tienda ni a una base de datos online.</small></form></dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js?v=20261219-branding"></script>
+  <script src="app.js?v=availability-20261219"></script>
 </body>
 </html>
-
-
 
