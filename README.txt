@@ -4,19 +4,18 @@ SITIO PUBLICADO
 https://m62wtk9kjm-sketch.github.io/aroma-prestige/
 
 CATÁLOGO Y DISEÑO
-- 531 referencias árabes para ella, para él y unisex.
-- 8 perfumes destacados con las fotos publicadas en el Instagram de la tienda.
-- Logo original de AROMA_PRESTIGE en cabecera, pie de página, pestaña y botella principal.
-- Presentación negra y dorada para el catálogo; las referencias de Instagram muestran las imágenes originales de la tienda.
-- Búsqueda, filtros, carrito y diseño adaptable a celular.
+- 1,064 referencias de perfumería para ella, para él y unisex, con precios por consultar.
+- 8 productos destacados con fotos compartidas en Instagram.
+- 300 referencias nuevas de Armaf, Afnan y Swiss Arabian con imágenes de producto de catálogos oficiales.
+- El catálogo ampliado incluye también fragancias Lattafa y Maison Alhambra con fotos oficiales.
+- Logo AROMA_PRESTIGE en la cabecera, el pie, la pestaña y la botella principal.
+- Búsqueda por nombre, filtros, carrito y diseño adaptable a celular.
 
-PEDIDOS
-El carrito y los datos del pedido se guardan localmente en el dispositivo. Aún falta configurar el correo y el número de WhatsApp de la tienda para activar el envío del pedido por esos canales. Esta versión no usa una base de datos compartida.
+CONSULTAS Y PEDIDOS
+Cada ficha incluye «Consultar por WhatsApp». El cliente puede preguntar si el perfume está disponible o agotado; el mensaje se prepara para el WhatsApp de AROMA_PRESTIGE (+1 829 838 2310). El cliente debe enviar el mensaje y la tienda confirma la existencia. Los pedidos del carrito se guardan localmente en el dispositivo; todavía no existe una base de datos compartida.
 
 PRECIOS Y EXISTENCIAS
-Los precios se muestran como consulta porque no se recibió una lista de precios. La presencia de una fragancia en el catálogo no confirma que haya existencias; confirmar disponibilidad por Instagram antes de ofrecerla.
+Los precios y existencias se confirman directamente con la tienda. La inclusión de un perfume en el catálogo no garantiza inventario disponible.
 
 IMÁGENES
-El logo y las fotos de los productos destacados provienen del perfil público de Instagram de AROMA_PRESTIGE y se incluyeron a petición de la dueña de la tienda.
-
-Ampliacion del catalogo: hasta 270 productos de Lattafa/Maison Alhambra y Armaf con imagenes de botella de sus tiendas oficiales. El catalogo marca todos los productos como consulta de disponibilidad; no confirma que esten en inventario.
+Las fotos destacadas se tomaron del perfil público de Instagram de AROMA_PRESTIGE. Las imágenes adicionales enlazan a fotos de producto publicadas por las tiendas oficiales de Lattafa y Armaf, y los catálogos de Afnan y Swiss Arabian.
