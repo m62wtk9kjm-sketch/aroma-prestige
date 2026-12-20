@@ -18,3 +18,5 @@ Los precios se muestran como consulta porque no se recibió una lista de precios
 
 IMÁGENES
 El logo y las fotos de los productos destacados provienen del perfil público de Instagram de AROMA_PRESTIGE y se incluyeron a petición de la dueña de la tienda.
+
+Ampliacion del catalogo: hasta 270 productos de Lattafa/Maison Alhambra y Armaf con imagenes de botella de sus tiendas oficiales. El catalogo marca todos los productos como consulta de disponibilidad; no confirma que esten en inventario.

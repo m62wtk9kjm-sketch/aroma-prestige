@@ -84,9 +84,35 @@ const slugify = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').t
 const GENERATED_PRODUCTS = RAW_CATALOG.flatMap(([brand,category,names],groupIndex) => names.split('|').map((name,index) => {
   const colors = COLORWAYS[(groupIndex + index) % COLORWAYS.length];
   const key = `${brand}|${name}`;
-  return {id:`${slugify(brand)}-${slugify(name)}-${category.toLowerCase().replaceAll(' ','-')}`,name,brand,category,family:INSTAGRAM_FEATURED.has(key)?'En Instagram':'Perfume árabe',notes:'Consulta disponibilidad por Instagram',price:null,badge:INSTAGRAM_FEATURED.has(key)?'EN INSTAGRAM':BESTSELLERS.has(key)?'MÁS VENDIDO':'',image:INSTAGRAM_IMAGES.get(key)||null,colors,fill:`${62 + (index % 4) * 5}%`};
+  return {id:`${slugify(brand)}-${slugify(name)}-${category.toLowerCase().replaceAll(' ','-')}`,name,brand,category,family:INSTAGRAM_FEATURED.has(key)?'En Instagram':'Perfume árabe',notes:'Consulta disponibilidad por WhatsApp',price:null,badge:INSTAGRAM_FEATURED.has(key)?'EN INSTAGRAM':BESTSELLERS.has(key)?'MÁS VENDIDO':'',image:INSTAGRAM_IMAGES.get(key)||null,colors,fill:`${62 + (index % 4) * 5}%`};
 }));
-const PRODUCTS = [...new Map(GENERATED_PRODUCTS.map(product => [`${product.brand}|${product.name}`, product])).values()];
+const PRODUCTS_BY_KEY = new Map();
+for (const product of GENERATED_PRODUCTS) {
+  PRODUCTS_BY_KEY.set(`${product.brand}|${product.name}`.toLocaleLowerCase('es'), product);
+}
+for (const item of (window.EXTRA_PRODUCTS || [])) {
+  const key = `${item.brand}|${item.name}`.toLocaleLowerCase('es');
+  const current = PRODUCTS_BY_KEY.get(key);
+  if (current) {
+    if (!current.image) current.image = item.image;
+  } else {
+    const colors = COLORWAYS[PRODUCTS_BY_KEY.size % COLORWAYS.length];
+    PRODUCTS_BY_KEY.set(key, {
+      id: `${slugify(item.brand)}-${slugify(item.name)}-${item.category.toLowerCase().replaceAll(' ','-')}`,
+      brand: item.brand,
+      name: item.name,
+      category: item.category,
+      family: 'Fragancia de catálogo',
+      notes: 'Consulta disponibilidad por WhatsApp',
+      price: null,
+      badge: '',
+      image: item.image,
+      colors,
+      fill: '70%'
+    });
+  }
+}
+const PRODUCTS = [...PRODUCTS_BY_KEY.values()];
 
 const STORAGE_CART = 'aroma_prestige_cart_v1';
 const STORAGE_ORDERS = 'aroma_prestige_orders_v1';
@@ -160,6 +186,7 @@ function renderProducts() {
         <div class="product-meta"><span>${product.brand}</span><span>${product.category}</span></div>
         <h3>${product.name}</h3>
         <p class="product-note">${product.family} · ${product.notes}</p>
+        <button class="availability-button" data-inquire="${product.id}" aria-label="Consultar disponibilidad de ${product.name}">Consultar por WhatsApp <span>↗</span></button>
         <div class="product-bottom"><span class="price">${money(product.price)}</span><button class="add-mobile" data-add="${product.id}" aria-label="Agregar ${product.name}">＋</button></div>
       </div>
     </article>`).join('');
@@ -282,6 +309,8 @@ document.getElementById('productGrid').addEventListener('click', event => {
   const button = event.target.closest('[data-add]');
   if (button) addToCart(button.dataset.add);
   else {
+    const inquiry = event.target.closest('[data-inquire]');
+    if (inquiry) { openAvailabilityInquiry(inquiry.dataset.inquire); return; }
     const visual = event.target.closest('.product-visual');
     const card = visual?.closest('.product-card');
     const product = card && PRODUCTS.find(item => item.name === card.querySelector('h3')?.textContent && item.brand === card.querySelector('.product-meta span')?.textContent);
