@@ -19,3 +19,6 @@ Los precios y existencias se confirman directamente con la tienda. La inclusión
 
 IMÁGENES
 Las fotos destacadas se tomaron del perfil público de Instagram de AROMA_PRESTIGE. Las imágenes adicionales enlazan a fotos de producto publicadas por las tiendas oficiales de Lattafa y Armaf, y los catálogos de Afnan y Swiss Arabian.
+
+IMAGEN EN CADA FICHA
+Cada perfume muestra una foto de producto cuando existe una foto de catálogo; si no, el sitio genera una ilustración de frasco con la marca, el nombre y los colores de AROMA_PRESTIGE. Si una foto externa deja de cargar, se usa esa ilustración como respaldo.

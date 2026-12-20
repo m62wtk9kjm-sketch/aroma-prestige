@@ -150,11 +150,45 @@ function money(value) {
   return `RD$ ${formatter.format(value)}`;
 }
 
-function productArt(product) {
+function escapeSvgText(value) {
+  return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
+}
+
+function generatedProductImage(product) {
   const [halo, liquid, liquidDark, metal, metalDark] = product.colors;
+  const brand = escapeSvgText(product.brand.slice(0,25));
+  const name = escapeSvgText(product.name.slice(0,26));
+  const variant = [...product.id].reduce((value, char) => value + char.charCodeAt(0), 0) % 3;
+  const body = variant === 0
+    ? '<rect x="96" y="142" width="208" height="280" rx="44"/>'
+    : variant === 1
+      ? '<path d="M120 140 Q120 116 145 108 L165 96 L165 72 L235 72 L235 96 L255 108 Q280 116 280 140 L280 378 Q280 420 238 420 L162 420 Q120 420 120 378Z"/>'
+      : '<path d="M116 135 Q116 112 140 106 L158 96 L158 68 L242 68 L242 96 L260 106 Q284 112 284 135 L300 368 Q304 420 250 420 L150 420 Q96 420 100 368Z"/>';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#211d17"/><stop offset="1" stop-color="#11100e"/></linearGradient><radialGradient id="glow"><stop stop-color="${halo}" stop-opacity=".62"/><stop offset="1" stop-color="#171511" stop-opacity="0"/></radialGradient><linearGradient id="glass" x2="1"><stop stop-color="${liquidDark}"/><stop offset=".25" stop-color="${liquid}"/><stop offset=".58" stop-color="${metal}"/><stop offset="1" stop-color="${liquidDark}"/></linearGradient><linearGradient id="cap" x2="1"><stop stop-color="${metalDark}"/><stop offset=".45" stop-color="${metal}"/><stop offset="1" stop-color="${metalDark}"/></linearGradient><filter id="shadow" x="-30%" y="-20%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#000" flood-opacity=".55"/></filter></defs><rect width="400" height="520" fill="url(#bg)"/><circle cx="200" cy="276" r="190" fill="url(#glow)"/><text x="200" y="40" text-anchor="middle" fill="#d1b86d" font-family="Arial,sans-serif" font-size="13" letter-spacing="4">AROMA_PRESTIGE</text><g filter="url(#shadow)"><rect x="156" y="77" width="88" height="55" rx="7" fill="url(#cap)"/><rect x="145" y="128" width="110" height="24" rx="4" fill="url(#cap)"/>${body.replace(/\/>$/, ' fill="url(#glass)" stroke="'+metal+'" stroke-opacity=".65" stroke-width="3"/>')}<path d="M139 164 Q126 172 126 192 L126 361 Q126 397 158 405" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="9" stroke-linecap="round"/><rect x="129" y="239" width="142" height="112" rx="5" fill="#171511" fill-opacity=".84" stroke="${metal}" stroke-opacity=".9"/><text x="200" y="271" text-anchor="middle" fill="#d7c27e" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.3">${brand}</text><path d="M151 284H249" stroke="${metal}" stroke-opacity=".55"/><text x="200" y="313" text-anchor="middle" fill="#f6f0df" font-family="Georgia,serif" font-size="${name.length>20?12:15}">${name}</text><text x="200" y="336" text-anchor="middle" fill="#c9c0aa" font-family="Arial,sans-serif" font-size="8" letter-spacing="2">EAU DE PARFUM</text></g><text x="200" y="486" text-anchor="middle" fill="#c9c1ad" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">DISEÑO REFERENCIAL</text></svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function attachImageFallbacks(container) {
+  container.querySelectorAll('img[data-fallback-src]').forEach(image => {
+    const useFallback = () => {
+      if (image.dataset.fallbackApplied) return;
+      image.dataset.fallbackApplied = 'true';
+      image.src = image.dataset.fallbackSrc;
+      image.classList.add('generated-product-image');
+    };
+    image.addEventListener('error', useFallback, {once:true});
+    if (image.complete && image.naturalWidth === 0) useFallback();
+  });
+}
+
+function productArt(product) {
+  const imageAlt = product.image
+    ? `${product.brand} ${product.name}, foto de producto`
+    : `Ilustración de frasco AROMA_PRESTIGE para ${product.brand} ${product.name}`;
+  const fallbackImage = generatedProductImage(product);
   const productVisual = product.image
-    ? `<img class="product-photo" src="${product.image}" alt="${product.brand} ${product.name}, foto de Instagram de AROMA_PRESTIGE" loading="lazy">`
-    : `<div class="product-art" aria-hidden="true"><div class="product-cap"></div><div class="product-neck"></div><div class="product-bottle"><div class="product-liquid"></div><div class="product-label">${product.name.split(' ').slice(0,2).join(' ')}<small>AROMA_PRESTIGE</small></div></div></div><img class="product-watermark" src="aroma-logo.jpg" alt="">`;
+    ? `<img class="product-photo" src="${product.image}" data-fallback-src="${fallbackImage}" alt="${imageAlt}" loading="lazy">`
+    : `<img class="product-photo generated-product-image" src="${fallbackImage}" alt="${imageAlt}" loading="lazy">`;
   return `<div class="product-visual${product.image?' instagram-image':''}" style="--halo:${halo};--liquid:${liquid};--liquid-dark:${liquidDark};--metal:${metal};--metal-dark:${metalDark};--fill:${product.fill}">
     ${product.badge ? `<span class="visual-badge">${product.badge}</span>` : ''}
     ${productVisual}
@@ -192,13 +226,17 @@ function productCardMarkup(product) {
 
 function renderInstagramBestSellers() {
   const bestSellers = PRODUCTS.filter(product => BESTSELLERS.has(`${product.brand}|${product.name}`));
-  document.getElementById('bestsellerGrid').innerHTML = bestSellers.map(productCardMarkup).join('');
+  const grid = document.getElementById('bestsellerGrid');
+  grid.innerHTML = bestSellers.map(productCardMarkup).join('');
+  attachImageFallbacks(grid);
 }
 
 function renderProducts() {
   const products = visibleProducts();
   const shown = products.slice(0, shownProductCount);
-  document.getElementById('productGrid').innerHTML = shown.map(productCardMarkup).join('');
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = shown.map(productCardMarkup).join('');
+  attachImageFallbacks(grid);
   document.getElementById('emptyState').classList.toggle('hidden', products.length !== 0);
   document.getElementById('catalogProgress').textContent = products.length ? `Mostrando ${shown.length} de ${products.length} fragancias` : '';
   document.getElementById('showMore').classList.toggle('hidden', shown.length >= products.length);
