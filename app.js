@@ -69,7 +69,7 @@ const INSTAGRAM_IMAGES = new Map([
   ['Bond No. 9|New York Nights','bond-no-9-new-york-nights.jpg']
 ]);
 const INSTAGRAM_FEATURED = new Set(INSTAGRAM_IMAGES.keys());
-const BESTSELLERS = new Set(['Lattafa|Khamrah','Lattafa|Khamrah Qahwa','Lattafa|Yara','Lattafa|Asad','Lattafa|Bade’e Al Oud Honor & Glory','Armaf|Club de Nuit Intense Man','Armaf|Club de Nuit Untold','Afnan|9PM','Rasasi|Hawas for Him','Swiss Arabian|Shaghaf Oud','Al Haramain|Amber Oud Gold Edition']);
+const BESTSELLERS = new Set(INSTAGRAM_FEATURED);
 RAW_CATALOG.unshift(
   ['Valentino','Para él','Born in Roma Eau de Parfum'],
   ['Jean Paul Gaultier','Para él','Le Beau|Scandal'],
@@ -84,7 +84,7 @@ const slugify = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').t
 const GENERATED_PRODUCTS = RAW_CATALOG.flatMap(([brand,category,names],groupIndex) => names.split('|').map((name,index) => {
   const colors = COLORWAYS[(groupIndex + index) % COLORWAYS.length];
   const key = `${brand}|${name}`;
-  return {id:`${slugify(brand)}-${slugify(name)}-${category.toLowerCase().replaceAll(' ','-')}`,name,brand,category,family:INSTAGRAM_FEATURED.has(key)?'En Instagram':'Perfume árabe',notes:'Consulta disponibilidad por WhatsApp',price:null,badge:INSTAGRAM_FEATURED.has(key)?'EN INSTAGRAM':BESTSELLERS.has(key)?'MÁS VENDIDO':'',image:INSTAGRAM_IMAGES.get(key)||null,colors,fill:`${62 + (index % 4) * 5}%`};
+  return {id:`${slugify(brand)}-${slugify(name)}-${category.toLowerCase().replaceAll(' ','-')}`,name,brand,category,family:INSTAGRAM_FEATURED.has(key)?'En Instagram':'Perfume árabe',notes:'Consulta disponibilidad por WhatsApp',price:null,badge:BESTSELLERS.has(key)?'MÁS VENDIDO':INSTAGRAM_FEATURED.has(key)?'EN INSTAGRAM':'',image:INSTAGRAM_IMAGES.get(key)||null,colors,fill:`${62 + (index % 4) * 5}%`};
 }));
 const PRODUCTS_BY_KEY = new Map();
 for (const product of GENERATED_PRODUCTS) {
@@ -176,10 +176,8 @@ function visibleProducts() {
   return products;
 }
 
-function renderProducts() {
-  const products = visibleProducts();
-  const shown = products.slice(0, shownProductCount);
-  document.getElementById('productGrid').innerHTML = shown.map(product => `
+function productCardMarkup(product) {
+  return `
     <article class="product-card">
       ${productArt(product)}
       <div class="product-info">
@@ -189,7 +187,18 @@ function renderProducts() {
         <button class="availability-button" data-inquire="${product.id}" aria-label="Consultar disponibilidad de ${product.name}">Consultar por WhatsApp <span>↗</span></button>
         <div class="product-bottom"><span class="price">${money(product.price)}</span><button class="add-mobile" data-add="${product.id}" aria-label="Agregar ${product.name}">＋</button></div>
       </div>
-    </article>`).join('');
+    </article>`;
+}
+
+function renderInstagramBestSellers() {
+  const bestSellers = PRODUCTS.filter(product => BESTSELLERS.has(`${product.brand}|${product.name}`));
+  document.getElementById('bestsellerGrid').innerHTML = bestSellers.map(productCardMarkup).join('');
+}
+
+function renderProducts() {
+  const products = visibleProducts();
+  const shown = products.slice(0, shownProductCount);
+  document.getElementById('productGrid').innerHTML = shown.map(productCardMarkup).join('');
   document.getElementById('emptyState').classList.toggle('hidden', products.length !== 0);
   document.getElementById('catalogProgress').textContent = products.length ? `Mostrando ${shown.length} de ${products.length} fragancias` : '';
   document.getElementById('showMore').classList.toggle('hidden', shown.length >= products.length);
@@ -317,6 +326,16 @@ document.getElementById('productGrid').addEventListener('click', event => {
     if (product) openAvailabilityInquiry(product.id);
   }
 });
+document.getElementById('bestsellerGrid').addEventListener('click', event => {
+  const button = event.target.closest('[data-add]');
+  if (button) { addToCart(button.dataset.add); return; }
+  const inquiry = event.target.closest('[data-inquire]');
+  if (inquiry) { openAvailabilityInquiry(inquiry.dataset.inquire); return; }
+  const visual = event.target.closest('.product-visual');
+  const card = visual?.closest('.product-card');
+  const product = card && PRODUCTS.find(item => item.name === card.querySelector('h3')?.textContent && item.brand === card.querySelector('.product-meta span')?.textContent);
+  if (product) openAvailabilityInquiry(product.id);
+});
 document.getElementById('availabilityDialog').addEventListener('click', event => {
   const button = event.target.closest('[data-availability]');
   if (button) sendAvailabilityInquiry(button.dataset.availability);
@@ -369,5 +388,6 @@ document.addEventListener('keydown', event => {
 document.getElementById('year').textContent = new Date().getFullYear();
 document.getElementById('catalogCount').textContent = `${PRODUCTS.length} FRAGANCIAS · PRECIOS POR CONSULTAR`;
 renderProducts();
+renderInstagramBestSellers();
 renderCart();
 

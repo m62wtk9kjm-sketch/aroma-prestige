@@ -16,7 +16,7 @@
   <div class="announcement">Un buen aroma cambia el día <span>✦</span> Envíos disponibles en República Dominicana</div>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="AROMA_PRESTIGE inicio"><span class="brand-mark"><img src="aroma-logo.jpg" alt=""></span><span>AROMA<span class="brand-light">_PRESTIGE</span><small>FRAGANCIAS CON PRESENCIA</small></span></a>
-    <nav class="main-nav" aria-label="Navegación principal"><a href="#catalogo">Catálogo</a><a href="#experiencia">Nuestra esencia</a><a href="#contacto">Contacto</a></nav>
+    <nav class="main-nav" aria-label="Navegación principal"><a href="#mas-vendidos">Más vendidos</a><a href="#catalogo">Catálogo</a><a href="#experiencia">Nuestra esencia</a><a href="#contacto">Contacto</a></nav>
     <button class="cart-trigger" id="openCart" aria-label="Abrir carrito"><span class="bag-icon">♧</span><span class="cart-label">Mi carrito</span><span class="cart-count" id="cartCount">0</span></button>
   </header>
 
@@ -27,6 +27,8 @@
     </section>
 
     <section class="benefits" aria-label="Beneficios"><div><span>✳</span><p><b>Fragancias seleccionadas</b><small>Calidad y carácter en cada aroma</small></p></div><div><span>◈</span><p><b>Compra sencilla</b><small>Tu pedido en pocos pasos</small></p></div><div><span>♡</span><p><b>Atención cercana</b><small>Estamos aquí para ayudarte</small></p></div></section>
+
+  <section class="bestseller-section" id="mas-vendidos"><div class="bestseller-heading"><div><div class="eyebrow">SELECCIÓN AROMA_PRESTIGE</div><h2>Los más vendidos <em>en Instagram.</em></h2></div><p>Los favoritos que ya compartimos contigo. Toca un perfume o consulta por WhatsApp para confirmar existencia y precio.</p></div><div class="product-grid bestseller-grid" id="bestsellerGrid" aria-label="Perfumes más vendidos de Instagram"></div></section>
 
     <section class="catalog-section" id="catalogo">
       <div class="section-heading"><div><div class="eyebrow" id="catalogCount">CATÁLOGO AROMA_PRESTIGE</div><h2>Encuentra tu próxima <em>fragancia favorita.</em></h2></div><p>Explora fragancias árabes y de diseñador. Busca por nombre y pregúntanos por WhatsApp para confirmar existencia y precio.</p></div>
@@ -49,7 +51,7 @@
   <dialog class="checkout-dialog" id="checkoutDialog"><form method="dialog" id="orderForm"><button class="dialog-close" value="cancel" aria-label="Cerrar">×</button><div class="eyebrow">CASI TUYO</div><h2>Completa tu pedido</h2><p class="dialog-intro">Déjanos tus datos y guardaremos el resumen de tu pedido en este dispositivo.</p><label>Tu nombre<input name="name" required maxlength="80" placeholder="¿Cómo te llamas?"></label><label>Teléfono o WhatsApp<input name="phone" required maxlength="25" placeholder="809 000 0000"></label><label>¿Dónde lo entregamos?<textarea name="address" required maxlength="220" rows="2" placeholder="Sector, municipio y dirección"></textarea></label><div class="order-summary" id="orderSummary"></div><button class="button button-dark dialog-submit" value="submit">Confirmar pedido <span>→</span></button><small class="demo-note">Este sitio es una demostración: el pedido queda guardado localmente, todavía no se envía a una tienda ni a una base de datos online.</small></form></dialog>
   <div class="toast" id="toast" role="status"></div>
   <script src="catalog-extra.js?v=20261220a"></script>
-  <script src="app.js?v=20261220-expanded"></script>
+  <script src="app.js?v=20261220-bestsellers"></script>
 </body>
 </html>
 
