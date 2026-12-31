@@ -370,14 +370,30 @@ document.getElementById('orderForm').addEventListener('submit', event => {
       ? PRODUCTS.reduce((sum, product) => sum + (product.price || 0) * (cart[product.id] || 0), 0)
       : null
   };
-  const previousOrders = readStorage(STORAGE_ORDERS, []);
-  const saved = saveStorage(STORAGE_ORDERS, [...previousOrders, order]);
-  cart = {};
-  saveStorage(STORAGE_CART, cart);
-  renderCart();
-  event.currentTarget.reset();
-  document.getElementById('checkoutDialog').close();
-  showToast(saved ? `Pedido ${order.id} guardado en este dispositivo. Escríbenos por Instagram para confirmarlo.` : 'Pedido preparado. Escríbenos por Instagram para confirmarlo.');
+  const lines = order.items.map(item => `${item.quantity} × ${item.name}`).join('\n');
+  const message = `Hola, AROMA_PRESTIGE. Quiero hacer este pedido ${order.id}:\n${lines}\nNombre: ${order.customer.name}\nTeléfono: ${order.customer.phone}\nDirección: ${order.customer.address}\nPrecio y envío por confirmar.`;
+  const formElement = event.currentTarget;
+  let link = document.getElementById('sendOrderWhatsApp');
+  if (!link) {
+    link = document.createElement('a');
+    link.id = 'sendOrderWhatsApp';
+    link.className = 'button button-dark dialog-submit';
+    link.textContent = 'Enviar pedido por WhatsApp ↗';
+    formElement.appendChild(link);
+  }
+  link.href = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.onclick = () => {
+    cart = {};
+    saveStorage(STORAGE_CART, cart);
+    renderCart();
+    formElement.reset();
+    document.getElementById('checkoutDialog').close();
+    link.remove();
+    showToast('Envía el mensaje en WhatsApp para confirmar tu pedido.');
+  };
+  link.focus();
 });
 document.getElementById('checkoutDialog').addEventListener('click', event => {
   if (event.target === event.currentTarget) event.currentTarget.close();
