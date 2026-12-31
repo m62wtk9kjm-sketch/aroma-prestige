@@ -126,6 +126,13 @@ for (const product of PRODUCTS) {
     product.image = LATTAFA_PHOTOS.get(product.name);
   }
 }
+const catalogPhotos = new Map((window.CATALOG_PHOTOS || []).map(photo => [
+  `${slugify(photo.brand)}|${slugify(photo.name)}`, photo.image
+]));
+for (const product of PRODUCTS) {
+  const photo = catalogPhotos.get(`${slugify(product.brand)}|${slugify(product.name)}`);
+  if (!product.image && photo) product.image = photo;
+}
 
 const STORAGE_CART = 'aroma_prestige_cart_v1';
 const STORAGE_ORDERS = 'aroma_prestige_orders_v1';
