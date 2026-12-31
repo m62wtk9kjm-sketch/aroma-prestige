@@ -113,6 +113,19 @@ for (const item of (window.EXTRA_PRODUCTS || [])) {
   }
 }
 const PRODUCTS = [...PRODUCTS_BY_KEY.values()];
+const LATTAFA_PHOTOS = new Map([
+  ['Fakhar Rose', 'assets/lattafa-fakhar-rose.png'],
+  ['Ana Abiyedh Poudree', 'assets/lattafa-ana-abiyedh-poudree.jpg'],
+  ['Bade’e Al Oud Sublime', 'assets/lattafa-badee-al-oud-sublime.png'],
+  ['Bade’e Al Oud Amethyst', 'assets/lattafa-badee-al-oud-amethyst.png'],
+  ['Affection', 'assets/lattafa-affection.png'],
+  ['Hayaati Florence', 'assets/lattafa-hayaati-florence.jpg']
+]);
+for (const product of PRODUCTS) {
+  if (product.brand === 'Lattafa' && LATTAFA_PHOTOS.has(product.name)) {
+    product.image = LATTAFA_PHOTOS.get(product.name);
+  }
+}
 
 const STORAGE_CART = 'aroma_prestige_cart_v1';
 const STORAGE_ORDERS = 'aroma_prestige_orders_v1';
