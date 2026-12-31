@@ -150,11 +150,31 @@ function money(value) {
   return `RD$ ${formatter.format(value)}`;
 }
 
+document.addEventListener('error', event => {
+  const image = event.target;
+  if (image instanceof HTMLImageElement && image.dataset.fallback) {
+    const fallback = image.dataset.fallback;
+    delete image.dataset.fallback;
+    image.src = fallback;
+    image.alt = 'Ilustración referencial del perfume';
+  }
+}, true);
+
+function bottleIllustration(product) {
+  const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+  const [, liquid, dark, metal, metalDark] = product.colors;
+  const name = escape(product.name.slice(0, 25));
+  const brand = escape(product.brand.slice(0, 24));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480"><defs><linearGradient id="g"><stop stop-color="${dark}"/><stop offset=".28" stop-color="${liquid}"/><stop offset=".56" stop-color="${metal}"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="c"><stop stop-color="${metalDark}"/><stop offset=".5" stop-color="${metal}"/><stop offset="1" stop-color="${metalDark}"/></linearGradient><radialGradient id="b"><stop stop-color="${dark}"/><stop offset="1" stop-color="#171511"/></radialGradient></defs><rect width="400" height="480" fill="url(#b)"/><rect x="151" y="60" width="98" height="66" rx="9" fill="url(#c)"/><rect x="142" y="120" width="116" height="25" rx="5" fill="url(#c)"/><rect x="96" y="140" width="208" height="274" rx="38" fill="url(#g)" stroke="${metal}" stroke-width="3"/><path d="M116 187V366 Q116 391 137 398" fill="none" stroke="white" stroke-opacity=".23" stroke-width="8" stroke-linecap="round"/><rect x="119" y="229" width="162" height="107" rx="5" fill="#211b15" fill-opacity=".88" stroke="${metal}"/><text x="200" y="259" text-anchor="middle" fill="${metal}" font-family="Arial,sans-serif" font-size="12">${brand}</text><text x="200" y="293" text-anchor="middle" fill="#fff4d7" font-family="Georgia,serif" font-size="${product.name.length > 18 ? 12 : 16}">${name}</text><text x="200" y="318" text-anchor="middle" fill="${metal}" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">EAU DE PARFUM</text><text x="200" y="453" text-anchor="middle" fill="#c9c1ad" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">ILUSTRACIÓN REFERENCIAL</text></svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
 function productArt(product) {
   const [halo, liquid, liquidDark, metal, metalDark] = product.colors;
+  const fallback = bottleIllustration(product);
   const productVisual = product.image
-    ? `<img class="product-photo" src="${product.image}" alt="${product.brand} ${product.name}, foto de Instagram de AROMA_PRESTIGE" loading="lazy">`
-    : `<div class="product-art" aria-hidden="true"><div class="product-cap"></div><div class="product-neck"></div><div class="product-bottle"><div class="product-liquid"></div><div class="product-label">${product.name.split(' ').slice(0,2).join(' ')}<small>AROMA_PRESTIGE</small></div></div></div><img class="product-watermark" src="aroma-logo.jpg" alt="">`;
+    ? `<img class="product-photo" src="${product.image}" data-fallback="${fallback}" alt="${product.brand} ${product.name}, foto de producto" loading="lazy">`
+    : `<img class="product-photo" src="${fallback}" alt="Ilustración referencial de ${product.brand} ${product.name}" loading="lazy">`;
   return `<div class="product-visual${product.image?' instagram-image':''}" style="--halo:${halo};--liquid:${liquid};--liquid-dark:${liquidDark};--metal:${metal};--metal-dark:${metalDark};--fill:${product.fill}">
     ${product.badge ? `<span class="visual-badge">${product.badge}</span>` : ''}
     ${productVisual}
